@@ -1,0 +1,21 @@
+{{template "topo" .}}
+{{with .Situacao}}
+<section class="cartao estado {{.Tipo}}">
+  <h2>{{.Titulo}}</h2>
+  {{if .Detalhe}}<p class="suave quebra">{{.Detalhe}}</p>{{end}}
+  <p class="suave">Agora: {{hora .Agora}} (horário de Brasília)</p>
+</section>
+<section class="cartao">
+  <dl>
+    <dt>Arquivo</dt><dd>{{.Arquivo}}</dd>
+    <dt>Situação do arquivo</dt><dd>{{.Info}}</dd>
+    <dt>Última edição baixada</dt><dd>{{if .Estado.UltimoDia}}{{.Estado.UltimoDia}} às {{hora .Estado.UltimoHorario}}{{else}}—{{end}}</dd>
+    <dt>Última tentativa</dt><dd>{{hora .Estado.UltimaTentativa}}</dd>
+  </dl>
+</section>
+{{end}}
+<form method="post" action="/baixar">
+  <button type="submit">Baixar a edição de hoje agora</button>
+  <span class="suave">&nbsp;Use se precisar repetir o download fora do horário.</span>
+</form>
+{{template "rodape" .}}

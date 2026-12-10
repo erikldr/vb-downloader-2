@@ -1,0 +1,46 @@
+{{template "topo" .}}
+{{with .Config}}
+<form method="post" action="/config" class="cartao">
+  <label>Pasta de destino <small>— onde a automação da rádio busca o arquivo</small></label>
+  <input type="text" name="pasta_destino" value="{{.PastaDestino}}" placeholder="C:\VozDoBrasil ou \\servidor\pasta" required>
+
+  <label>Nome do arquivo <small>— sem .mp3; é sobrescrito a cada dia</small></label>
+  <input type="text" name="nome_arquivo" value="{{.NomeArquivo}}" required>
+
+  <div class="linha">
+    <div><label>Começar às</label><input type="time" name="hora_inicio" value="{{.HoraInicio}}" required></div>
+    <div><label>Desistir às</label><input type="time" name="hora_limite" value="{{.HoraLimite}}" required></div>
+    <div><label>Tentar a cada <small>(min)</small></label><input type="number" min="1" max="60" name="intervalo_minutos" value="{{.IntervaloMin}}" required></div>
+  </div>
+  <p class="suave">Horários de Brasília. A EBC costuma publicar o arquivo por volta das 21h.</p>
+
+  <label>Dias</label>
+  <div class="dias">
+    <label><input type="checkbox" name="dias" value="1" {{if tem .DiasSemana 1}}checked{{end}}> seg</label>
+    <label><input type="checkbox" name="dias" value="2" {{if tem .DiasSemana 2}}checked{{end}}> ter</label>
+    <label><input type="checkbox" name="dias" value="3" {{if tem .DiasSemana 3}}checked{{end}}> qua</label>
+    <label><input type="checkbox" name="dias" value="4" {{if tem .DiasSemana 4}}checked{{end}}> qui</label>
+    <label><input type="checkbox" name="dias" value="5" {{if tem .DiasSemana 5}}checked{{end}}> sex</label>
+    <label><input type="checkbox" name="dias" value="6" {{if tem .DiasSemana 6}}checked{{end}}> sáb</label>
+    <label><input type="checkbox" name="dias" value="0" {{if tem .DiasSemana 0}}checked{{end}}> dom</label>
+  </div>
+
+  <label>Nome desta rádio <small>— aparece nos alertas</small></label>
+  <input type="text" name="nome_estacao" value="{{.NomeEstacao}}" placeholder="Rádio Exemplo FM">
+
+  <label>Endereço de monitoramento <small>— healthchecks.io (gratuito); avisa quando falhar ou o PC ficar desligado</small></label>
+  <input type="url" name="healthcheck_url" value="{{.HealthcheckURL}}" placeholder="https://hc-ping.com/…">
+
+  <details>
+    <summary>Avançado</summary>
+    <label>Proxy <small>— só se a rede da rádio exigir</small></label>
+    <input type="text" name="proxy" value="{{.Proxy}}" placeholder="http://10.0.0.1:3128">
+    <label>Endereço das regras de busca <small>— deixe vazio para não atualizar pela internet</small></label>
+    <input type="url" name="regras_url" value="{{.RegrasURL}}">
+    <label>Porta desta tela</label>
+    <input type="number" name="porta" min="1024" max="65535" value="{{.Porta}}">
+  </details>
+  <p style="margin-top:22px"><button type="submit">Salvar</button></p>
+</form>
+{{end}}
+{{template "rodape" .}}

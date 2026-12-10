@@ -1,0 +1,12 @@
+{{template "topo" .}}
+<section class="cartao">
+  <table>
+  {{range .Itens}}
+    <tr><td style="width:24%"><strong>{{.Nome}}</strong></td>
+        <td style="width:12%"><span class="selo {{.Situacao}}">{{if eq .Situacao "ok"}}ok{{else if eq .Situacao "erro"}}problema{{else}}atenção{{end}}</span></td>
+        <td class="quebra">{{.Detalhe}}</td></tr>
+  {{end}}
+  </table>
+</section>
+<p class="suave">O diagnóstico também roda sozinho quando o serviço inicia, e o resultado vai para o registro e para o monitoramento.</p>
+{{template "rodape" .}}
