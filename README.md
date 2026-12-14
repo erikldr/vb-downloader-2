@@ -55,30 +55,6 @@ gerar alerta de falha.
 > `https://raw.githubusercontent.com/erikldr/vb-downloader-2/main/regras.json`,
 > então o repositório precisa ser público no GitHub, com esse nome.
 
-## Alertas: saber quando falhou em outra rádio (gratuito)
-
-Use o [healthchecks.io](https://healthchecks.io), que tem plano gratuito com 20 verificações:
-
-1. Crie uma conta e um *check* para cada rádio.
-2. Em **Schedule**, escolha *Cron*, use `0 21 * * 1-5`, fuso
-   `America/Sao_Paulo` e tolerância (*grace*) de 2 a 3 horas. Ajuste ao seu horário limite.
-3. Em **Integrations**, ligue e-mail e/ou Telegram (ambos gratuitos).
-4. Copie o *ping URL* (`https://hc-ping.com/...`) para o campo **Endereço de
-   monitoramento** na configuração da rádio.
-
-O programa avisa quando baixa, quando desiste (com o motivo) e quando o serviço
-inicia (com o diagnóstico). Se o PC estiver desligado ou sem internet, nenhum
-aviso chega, e então **o próprio healthchecks alerta você**.
-
-## Problemas comuns
-
-| Sintoma | Causa e solução |
-|---|---|
-| Diagnóstico: "a unidade Z: parece ser mapeada" | Unidades mapeadas não existem para serviços. Use o caminho de rede completo: `\\servidor\pasta`. |
-| Pasta de rede com "acesso negado" | O serviço roda como *Sistema Local*, que não acessa compartilhamentos. Em `services.msc` → *VB Downloader (A Voz do Brasil)* → Propriedades → **Logon**, use um usuário com acesso à pasta e reinicie o serviço. |
-| "arquivo em uso" | A automação estava com o arquivo aberto. O novo já está baixado e a substituição é tentada de novo a cada intervalo. |
-| Rede com proxy | Preencha **Proxy** em Configuração → Avançado. |
-| Windows bloqueou o instalador (Smart App Control / SmartScreen) | O programa não é assinado digitalmente (assinatura é paga). No SmartScreen: *Mais informações → Executar assim mesmo*. Com o Smart App Control ativo, ele precisa ser desligado em Segurança do Windows → Controle de aplicativos. |
 
 Arquivos do serviço: `C:\ProgramData\VBDownloader\` (`config.json`,
 `estado.json`, `logs\vbd.log`).
