@@ -6,7 +6,7 @@ funciona sem ninguém logado e não precisa de terminal nem de Python.
 
 ## Instalação
 
-1. Execute `vb-downloader-2.0.0-instalador.exe` (pede permissão de administrador).
+1. Execute `vb-downloader-2.0.1-instalador.exe` (pede permissão de administrador).
 2. No fim, a tela de configuração abre no navegador. Informe:
    - **Pasta de destino**: onde a automação busca o arquivo;
    - **Nome do arquivo**: o mesmo nome todos os dias (ex.: `voz_do_brasil`);
@@ -75,7 +75,7 @@ Requer [Go](https://go.dev) e, para o instalador, [Inno Setup 6](https://jrsoftw
 
 ```
 go test ./...
-.\build.ps1 -Versao 2.0.0     # gera dist\vbd.exe e dist\vb-downloader-2.0.0-instalador.exe
+.\build.ps1 -Versao 2.0.1     # gera dist\vbd.exe e dist\vb-downloader-2.0.1-instalador.exe
 ```
 
 Estrutura: `internal/ebc` (descoberta, download, relógio), `internal/app`

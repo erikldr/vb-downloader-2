@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/url"
 	"path"
+	"strings"
 	"time"
 )
 
@@ -49,7 +50,7 @@ func Descobrir(ctx context.Context, c *http.Client, r *Regras, dia time.Time) De
 			if err != nil || !HostPermitido(u.Hostname()) {
 				continue
 			}
-			nome := path.Base(u.Path)
+			nome := nomeDoLink(u.Path)
 			if !r.nomeAceito(nome) {
 				continue
 			}
@@ -66,6 +67,18 @@ func Descobrir(ctx context.Context, c *http.Client, r *Regras, dia time.Time) De
 		}
 	}
 	return d
+}
+
+// nomeDoLink dá o nome usado para filtrar e datar um link. Nos links de
+// download do site (".../a-voz-do-brasil-download/16-12-2026-1/@@download/file")
+// o arquivo se chama sempre "file", então vale o caminho do item.
+func nomeDoLink(p string) string {
+	const sufixo = "/@@download/file"
+	if strings.HasSuffix(p, sufixo) {
+		item := strings.TrimSuffix(p, sufixo)
+		return path.Base(path.Dir(item)) + "/" + path.Base(item)
+	}
+	return path.Base(p)
 }
 
 func obterPagina(ctx context.Context, c *http.Client, pg string) (string, error) {

@@ -76,6 +76,7 @@ func novoCenario(t *testing.T, agora time.Time) *cenario {
 		t.Fatal(err)
 	}
 	r.TamanhoMinimoMB = 0.001
+	r.Paginas = []string{ebcFalsa.URL + "/programa"}                               // nunca a EBC real
 	r.Modelos = []string{ebcFalsa.URL + "/a/{DD}-{MM}-{AAAA}-a-voz-do-brasil.mp3"} // nunca a EBC real
 	a.regras.atuais = r
 	a.cfg.PastaDestino = filepath.Join(t.TempDir(), "saida")
@@ -259,27 +260,29 @@ func TestRegrasRemotasNaoRegridem(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer a.Log.Fechar()
-	velha := strings.Replace(string(vbdownloader.RegrasPadrao), `"versao": 1`, `"versao": 0`, 1)
-	nova := strings.Replace(string(vbdownloader.RegrasPadrao), `"versao": 1`, `"versao": 7`, 1)
+	embutida := RegrasEmbutidas().Versao
+	versao := fmt.Sprintf(`"versao": %d`, embutida)
+	velha := strings.Replace(string(vbdownloader.RegrasPadrao), versao, fmt.Sprintf(`"versao": %d`, embutida-1), 1)
+	nova := strings.Replace(string(vbdownloader.RegrasPadrao), versao, fmt.Sprintf(`"versao": %d`, embutida+5), 1)
 	var corpo atomic.Value
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { io.WriteString(w, corpo.Load().(string)) }))
 	defer srv.Close()
 
 	corpo.Store(velha)
 	a.regras.atualizar(context.Background(), srv.Client(), srv.URL)
-	if v, _, _ := a.RegrasInfo(); v != 1 {
+	if v, _, _ := a.RegrasInfo(); v != embutida {
 		t.Fatalf("aceitou regras inválidas/antigas: versão %d", v)
 	}
 	corpo.Store(nova)
 	if err := a.regras.atualizar(context.Background(), srv.Client(), srv.URL); err != nil {
 		t.Fatal(err)
 	}
-	if v, origem, _ := a.RegrasInfo(); v != 7 || origem != "remotas" {
+	if v, origem, _ := a.RegrasInfo(); v != embutida+5 || origem != "remotas" {
 		t.Fatalf("não aplicou a nova: %d %s", v, origem)
 	}
 	// Reinício: carrega do cache.
 	g := novoGerenciadorRegras(a.caminho("regras-cache.json"), a.Log)
-	if v, origem, _ := g.info(); v != 7 || origem != "cache" {
+	if v, origem, _ := g.info(); v != embutida+5 || origem != "cache" {
 		t.Fatalf("cache: %d %s", v, origem)
 	}
 }

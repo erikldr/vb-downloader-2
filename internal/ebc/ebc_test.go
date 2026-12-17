@@ -111,6 +111,43 @@ func TestDescobrirPrefereLinkDaPaginaDoDia(t *testing.T) {
 	}
 }
 
+// Em 16/12/2026 a EBC só publicou o link de download do site, com sufixo -1
+// no item e sem o .mp3 em audios.ebc.com.br.
+func TestDescobrirLinkDeDownloadDoSite(t *testing.T) {
+	padrao, err := Interpretar(vbdownloader.RegrasPadrao)
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv, r := servidorFalso(t, nil, func(b string) string {
+		return `<a class="link-noticia fullwidth" href="` + b + `/programas/a-voz-do-brasil-download/16-12-2026-1">hoje</a>
+		<a download="" class="download-btn" href="` + b + `/programas/a-voz-do-brasil-download/16-12-2026-1/@@download/file">baixar</a>
+		<a download="" class="download-btn" href="` + b + `/programas/a-voz-do-brasil-download/15-12-2026/@@download/file">ontem</a>
+		<a href="` + b + `/programas/a-voz-do-brasil-download/16-12-2026-entrevista-ministro/@@download/file">entrevista</a>`
+	})
+	r.reLink = padrao.reLink
+	d := Descobrir(context.Background(), srv.Client(), r, dia(2026, 12, 16))
+	if len(d.Candidatos) < 1 || d.Candidatos[0].Origem != "página" ||
+		!strings.HasSuffix(d.Candidatos[0].URL, "/16-12-2026-1/@@download/file") {
+		t.Fatalf("candidatos = %+v", d.Candidatos)
+	}
+	for _, c := range d.Candidatos[1:] {
+		if c.Origem == "página" {
+			t.Errorf("link a mais aceito: %+v", c)
+		}
+	}
+}
+
+func TestModelosCobremSufixoDoSite(t *testing.T) {
+	r, _ := Interpretar(vbdownloader.RegrasPadrao)
+	want := "https://radiogov.ebc.com.br/programas/a-voz-do-brasil-download/16-12-2026-1/@@download/file"
+	for _, u := range r.Expandir(dia(2026, 12, 16)) {
+		if u == want {
+			return
+		}
+	}
+	t.Fatalf("nenhum modelo gera %s", want)
+}
+
 func TestDescobrirComPaginaForaDoAr(t *testing.T) {
 	srv, r := servidorFalso(t, nil, func(string) string { return "" })
 	r.Paginas = []string{srv.URL + "/nao-existe"}

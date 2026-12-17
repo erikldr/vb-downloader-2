@@ -1,8 +1,8 @@
 ; Instalador do VB Downloader (Inno Setup 6, gratuito).
-; Gere com: build.ps1  (ou ISCC /DVersao=2.0.0 instalador\vb-downloader.iss)
+; Gere com: build.ps1  (ou ISCC /DVersao=2.0.1 instalador\vb-downloader.iss)
 
 #ifndef Versao
-  #define Versao "2.0.0"
+  #define Versao "2.0.1"
 #endif
 
 [Setup]

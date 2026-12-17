@@ -18,8 +18,8 @@ import (
 	"github.com/erikldr/vb-downloader-2/internal/web"
 )
 
-// versao é definida no build: -ldflags "-X main.versao=2.0.0"
-var versao = "2.0.0-dev"
+// versao é definida no build: -ldflags "-X main.versao=2.0.1"
+var versao = "2.0.1-dev"
 
 const uso = `VB Downloader %s — download automático de "A Voz do Brasil"
 

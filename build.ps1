@@ -1,5 +1,5 @@
 # Gera dist\vbd.exe e dist\vb-downloader-<versão>-instalador.exe
-param([string]$Versao = "2.0.0")
+param([string]$Versao = "2.0.1")
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
